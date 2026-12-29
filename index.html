@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benjamín Leiva-Muñoz</title>
+<meta name="description" content="Benjamín Leiva-Muñoz. Models of the cell cycle under radiation: works and animations.">
+<style>
+@font-face{font-family:Jost;font-weight:400;src:url(fonts/jost-latin-400-normal.woff2)}
+@font-face{font-family:Jost;font-weight:500;src:url(fonts/jost-latin-500-normal.woff2)}
+@font-face{font-family:Jost;font-weight:700;src:url(fonts/jost-latin-700-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#F7F1E5;color:#161616;font:18px/1.5 Jost,Arial,sans-serif;color-scheme:light}
+header,section,footer,.intro,.works{padding:32px max(5vw,16px)}
+header>*,section>*,footer>*,.intro>*,.works>*{max-width:1080px;margin-inline:auto}
+h1{font:700 clamp(30px,6vw,52px)/1.08 Arial,sans-serif;margin-top:0;margin-bottom:16px}
+section h2{font-size:clamp(21px,3vw,28px)!important}
+h2{font:700 clamp(24px,4vw,34px)/1.15 Arial,sans-serif;margin-top:0;margin-bottom:8px}
+p{margin-top:0;margin-bottom:16px}
+header{border-bottom:4px solid #161616}
+section:nth-of-type(3n+1){background:#FDF3D2}section:nth-of-type(3n+2){background:#FBE7E2}section:nth-of-type(3n){background:#E8EDFA}
+video{display:block;width:100%;height:auto;border:2px solid #161616;background:#F7F1E5}
+section p{max-width:68ch;margin-left:max(0px,calc((100% - 1080px)/2))}
+footer{background:#1F3FA6;color:#fff}footer p:last-child{margin-bottom:0}
+.lead{font-size:clamp(19px,2.6vw,24px);line-height:1.4}
+nav{display:flex;flex-wrap:wrap;gap:12px}
+nav a{padding:10px 18px;border:2px solid #161616;border-radius:12px;color:#161616;font-weight:500;text-decoration:none;background:#F6CA04}
+a:focus-visible{outline:3px solid #1F3FA6;outline-offset:2px}
+.intro{padding-bottom:12px}
+.works ul{list-style:none;padding:0;margin-bottom:0}
+.works li{padding:18px 0;border-top:2px solid #e8b72c}
+.works b,.works span{display:block;max-width:75ch}.works b{font-weight:700;font-size:20px;line-height:1.3;margin-bottom:4px}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+<header>
+<h1>Benjamín Leiva-Muñoz</h1>
+<p class="lead">Physics, Pontificia Universidad Católica de Chile. I work on mathematical and computational models of the cell cycle, and on how radiation changes it.</p>
+<nav><a href="#animations">Animations</a><a href="#works">Works</a><a href="#contact">Contact</a></nav>
+</header>
+<div class="intro" id="animations"><h2>Animations</h2><p>A transport model of the cell cycle with radiation-induced arrest and death. Tap a video to pause it or to see it in full screen.</p></div>
+<section><h2>Radiation arrests the cycle</h2><p>Damaged cells slow down and stop before mitosis while they repair. When they move again, many are in the same phase. This is a schematic, not a simulation.</p><video src="media/arrest.mp4" poster="media/arrest.jpg" width="1200" height="682" controls muted loop playsinline preload="none"></video></section>
+<section><h2>Some cells die in mitosis</h2><p>A cell that enters mitosis with broken chromosomes can fail to divide. This is mitotic catastrophe, shown as a schematic.</p><video src="media/mitotic-catastrophe.mp4" poster="media/mitotic-catastrophe.jpg" width="1200" height="682" controls muted loop playsinline preload="none"></video></section>
+<section><h2>Initial model, without radiation</h2><p>Exact solution of the transport model. The height is the density p(x,t) divided by the number of cells N(t), and the colours are the phases.</p><video src="media/initial-model.mp4" poster="media/initial-model.jpg" width="1504" height="472" controls muted loop playsinline preload="none"></video></section>
+<section><h2>Final model at 20 Gy</h2><p>Semi-analytical solution with arrest and death in M. Cells accumulate in G2. The highest 0.5 % of the values are cut to keep the rest visible.</p><video src="media/final-model-20gy.mp4" poster="media/final-model-20gy.jpg" width="1600" height="538" controls muted loop playsinline preload="none"></video></section>
+<section><h2>The paths of the cells</h2><p>Each line is a characteristic: the position of one cell in the cycle at 20 Gy. A flat line is a slow cell. The line fades as the fraction that survives in M decreases.</p><video src="media/characteristics.mp4" poster="media/characteristics.jpg" width="1600" height="600" controls muted loop playsinline preload="none"></video></section>
+<section><h2>Comparison with flow cytometry</h2><p>The areas of the DNA histogram are the phase proportions of the final model at 8 Gy. The shape of the peaks is illustrative. The points are data from Zhao et al. (<i>Oncol. Lett.</i>, 2019).</p><video src="media/flow-cytometry.mp4" poster="media/flow-cytometry.jpg" width="1600" height="640" controls muted loop playsinline preload="none"></video></section>
+<div class="works" id="works"><h2>Works</h2>
+<ul>
+<li><b>Mathematical and computational modelling of cell-cycle progression under radiotherapy-inspired conditions</b><span>Poster. EMBO Practical Course “Mathematical Modeling and AI in Cancer Evolution”, Valparaíso, January 2027.</span><span>With Cristóbal Quiñinao, Priscila Brandão, Ignacio Jara, Vicente Vivallo, Javier Cruces and Andrea Russomando.</span></li>
+<li><b>WONAPDE 2027</b><span>Talk. Minisymposium “Mathematical Modelling in Biomedicine”, Concepción, January 2027.</span></li>
+<li><b>Modelamiento matemático y computacional de la progresión del ciclo celular bajo condiciones inspiradas en la radioterapia</b><span>Poster, in Spanish. National Meeting of Mathematical Engineering (ENIM), December 2026.</span></li>
+<li><b>XI International Conference Days of Mathematical Modeling in Sciences</b><span>Talk. Talca, November 2026.</span></li>
+<li><b>Modelamiento matemático y computacional de la progresión del ciclo celular bajo condiciones inspiradas en la radioterapia</b><span>Undergraduate thesis in Physics, Pontificia Universidad Católica de Chile, 2026. In Spanish.</span></li>
+</ul></div>
+<footer id="contact"><h2>Contact</h2><p><a href="mailto:benleivamunoz@uc.cl">benleivamunoz@uc.cl</a><br><a href="https://www.linkedin.com/in/benjaminleivamunoz/">linkedin.com/in/benjaminleivamunoz</a></p><p>Work partially funded by FONDECYT de Iniciación N.º 11260990, ANID, Chile.</p></footer>
+<script>
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.5});
+document.querySelectorAll('video').forEach(v=>io.observe(v))}
+</script>
+</body>
+</html>
