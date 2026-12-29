@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Benjamín Leiva-Muñoz</title>
-<meta name="description" content="Benjamín Leiva-Muñoz. Models of the cell cycle under radiation: animations, works, talks and posters.">
+<meta name="description" data-es="Benjamín Leiva-Muñoz. Modelos del ciclo celular bajo radiación: animaciones, trabajos, charlas y pósteres." content="Benjamín Leiva-Muñoz. Models of the cell cycle under radiation: animations, works, talks and posters.">
 <style>
 @font-face{font-family:Jost;font-weight:400;src:url(fonts/jost-latin-400-normal.woff2)}
 @font-face{font-family:Jost;font-weight:500;src:url(fonts/jost-latin-500-normal.woff2)}
@@ -26,6 +26,12 @@ footer{background:#1F3FA6;color:#fff}footer p:last-child{margin-bottom:0}
 nav{display:flex;flex-wrap:wrap;gap:12px}
 nav a{padding:10px 18px;border:2px solid #161616;border-radius:12px;color:#161616;font-weight:500;text-decoration:none;background:#F6CA04}
 a:focus-visible{outline:3px solid #1F3FA6;outline-offset:2px}
+.lang{display:flex;justify-content:flex-end;margin-bottom:16px}
+.lang[hidden]{display:none}
+.lang button{min-width:52px;min-height:44px;padding:0 12px;border:2px solid #161616;background:transparent;color:#161616;font:500 18px/1 Jost,Arial,sans-serif;cursor:pointer}
+.lang button:first-child{border-radius:12px 0 0 12px;border-right:0}.lang button:last-child{border-radius:0 12px 12px 0}
+.lang button[aria-pressed=true]{background:#161616;color:#F7F1E5}
+button:focus-visible{outline:3px solid #1F3FA6;outline-offset:2px}
 .intro{padding-bottom:12px}
 .works ul{list-style:none;padding:0;margin-bottom:0}
 .works li{padding:18px 0;border-top:2px solid #e8b72c}
@@ -35,30 +41,51 @@ footer a{color:#fff}
 </head>
 <body>
 <header>
+<div class="lang" role="group" aria-label="Language / Idioma" hidden><button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" data-lang="es" lang="es" aria-label="Español">ES</button></div>
 <h1>Benjamín Leiva-Muñoz</h1>
-<p class="lead">Physics, Pontificia Universidad Católica de Chile. I work on mathematical and computational models of the cell cycle, and on how radiation changes it.</p>
-<nav><a href="#animations">Animations</a><a href="#works">Works</a><a href="#talks">Talks and posters</a><a href="#contact">Contact</a></nav>
+<p class="lead" data-es="Física, Pontificia Universidad Católica de Chile. Trabajo en modelos matemáticos y computacionales del ciclo celular, y en cómo la radiación lo cambia.">Physics, Pontificia Universidad Católica de Chile. I work on mathematical and computational models of the cell cycle, and on how radiation changes it.</p>
+<nav><a href="#animations" data-es="Animaciones">Animations</a><a href="#works" data-es="Trabajos">Works</a><a href="#talks" data-es="Charlas y pósteres">Talks and posters</a><a href="#contact" data-es="Contacto">Contact</a></nav>
 </header>
-<div class="intro" id="animations"><h2>Animations</h2><p>A transport model of the cell cycle with radiation-induced arrest and death. Tap a video to pause it or to see it in full screen.</p></div>
-<section><h2>Radiation arrests the cycle</h2><p>Damaged cells slow down and stop before mitosis while they repair. When they move again, many are in the same phase. This is a schematic, not a simulation.</p><video src="media/arrest.mp4" poster="media/arrest.jpg" width="1200" height="682" controls muted loop playsinline preload="none"></video></section>
-<section><h2>Some cells die in mitosis</h2><p>A cell that enters mitosis with broken chromosomes can fail to divide. This is mitotic catastrophe, shown as a schematic.</p><video src="media/mitotic-catastrophe.mp4" poster="media/mitotic-catastrophe.jpg" width="1200" height="682" controls muted loop playsinline preload="none"></video></section>
-<section><h2>Initial model, without radiation</h2><p>Exact solution of the transport model. The height is the density p(x,t) divided by the number of cells N(t), and the colours are the phases.</p><video src="media/initial-model.mp4" poster="media/initial-model.jpg" width="1504" height="472" controls muted loop playsinline preload="none"></video></section>
-<section><h2>Final model at 20 Gy</h2><p>Semi-analytical solution with arrest and death in M. Cells accumulate in G2. The highest 0.5 % of the values are cut to keep the rest visible.</p><video src="media/final-model-20gy.mp4" poster="media/final-model-20gy.jpg" width="1600" height="538" controls muted loop playsinline preload="none"></video></section>
-<section><h2>The paths of the cells</h2><p>Each line is a characteristic: the position of one cell in the cycle at 20 Gy. A flat line is a slow cell. The line fades as the fraction that survives in M decreases.</p><video src="media/characteristics.mp4" poster="media/characteristics.jpg" width="1600" height="600" controls muted loop playsinline preload="none"></video></section>
-<section><h2>Comparison with flow cytometry</h2><p>The areas of the DNA histogram are the phase proportions of the final model at 8 Gy. The shape of the peaks is illustrative. The points are data from Zhao et al. (<i>Oncol. Lett.</i>, 2019).</p><video src="media/flow-cytometry.mp4" poster="media/flow-cytometry.jpg" width="1600" height="640" controls muted loop playsinline preload="none"></video></section>
-<div class="works" id="works"><h2>Works</h2>
+<div class="intro" id="animations"><h2 data-es="Animaciones">Animations</h2><p data-es="Un modelo de transporte del ciclo celular con arresto y muerte inducidos por radiación. Toca un video para pausarlo o verlo en pantalla completa.">A transport model of the cell cycle with radiation-induced arrest and death. Tap a video to pause it or to see it in full screen.</p></div>
+<section><h2 data-es="La radiación arresta el ciclo">Radiation arrests the cycle</h2><p data-es="Las células dañadas avanzan más lento y se detienen antes de la mitosis mientras reparan. Cuando retoman el ciclo, muchas están en la misma fase. Es un esquema, no una simulación.">Damaged cells slow down and stop before mitosis while they repair. When they move again, many are in the same phase. This is a schematic, not a simulation.</p><video src="media/arrest.mp4" poster="media/arrest.jpg" width="1200" height="682" controls muted loop playsinline preload="none"></video></section>
+<section><h2 data-es="Algunas células mueren en mitosis">Some cells die in mitosis</h2><p data-es="Una célula que entra en mitosis con cromosomas rotos puede fallar al dividirse. Esto es la catástrofe mitótica, mostrada como esquema.">A cell that enters mitosis with broken chromosomes can fail to divide. This is mitotic catastrophe, shown as a schematic.</p><video src="media/mitotic-catastrophe.mp4" poster="media/mitotic-catastrophe.jpg" width="1200" height="682" controls muted loop playsinline preload="none"></video></section>
+<section><h2 data-es="Modelo inicial, sin radiación">Initial model, without radiation</h2><p data-es="Solución exacta del modelo de transporte. La altura es la densidad p(x,t) dividida por el número de células N(t), y los colores son las fases.">Exact solution of the transport model. The height is the density p(x,t) divided by the number of cells N(t), and the colours are the phases.</p><video src="media/initial-model.mp4" poster="media/initial-model.jpg" width="1504" height="472" controls muted loop playsinline preload="none"></video></section>
+<section><h2 data-es="Modelo final a 20 Gy">Final model at 20 Gy</h2><p data-es="Solución semianalítica con arresto y muerte en M. Las células se acumulan en G2. El 0.5 % más alto de los valores está recortado para que se vea el resto.">Semi-analytical solution with arrest and death in M. Cells accumulate in G2. The highest 0.5 % of the values are cut to keep the rest visible.</p><video src="media/final-model-20gy.mp4" poster="media/final-model-20gy.jpg" width="1600" height="538" controls muted loop playsinline preload="none"></video></section>
+<section><h2 data-es="Las trayectorias de las células">The paths of the cells</h2><p data-es="Cada línea es una característica: la posición de una célula en el ciclo a 20 Gy. Una línea plana es una célula lenta. La línea se desvanece a medida que baja la fracción que sobrevive en M.">Each line is a characteristic: the position of one cell in the cycle at 20 Gy. A flat line is a slow cell. The line fades as the fraction that survives in M decreases.</p><video src="media/characteristics.mp4" poster="media/characteristics.jpg" width="1600" height="600" controls muted loop playsinline preload="none"></video></section>
+<section><h2 data-es="Comparación con citometría de flujo">Comparison with flow cytometry</h2><p data-es="Las áreas del histograma de ADN son las proporciones por fase del modelo final a 8 Gy. La forma de los picos es ilustrativa. Los puntos son datos de Zhao et al. (&lt;i&gt;Oncol. Lett.&lt;/i&gt;, 2019).">The areas of the DNA histogram are the phase proportions of the final model at 8 Gy. The shape of the peaks is illustrative. The points are data from Zhao et al. (<i>Oncol. Lett.</i>, 2019).</p><video src="media/flow-cytometry.mp4" poster="media/flow-cytometry.jpg" width="1600" height="640" controls muted loop playsinline preload="none"></video></section>
+<div class="works" id="works"><h2 data-es="Trabajos">Works</h2>
 <ul>
-<li><b>Modelamiento matemático y computacional de la progresión del ciclo celular bajo condiciones inspiradas en la radioterapia</b><span>Undergraduate thesis in Physics, in Spanish. Pontificia Universidad Católica de Chile, 2026.</span></li>
+<li><b lang="es">Modelamiento matemático y computacional de la progresión del ciclo celular bajo condiciones inspiradas en la radioterapia</b><span data-es="Tesis de licenciatura en Física. Pontificia Universidad Católica de Chile, 2026.">Undergraduate thesis in Physics, in Spanish. Pontificia Universidad Católica de Chile, 2026.</span></li>
 </ul></div>
-<div class="works" id="talks"><h2>Talks and posters</h2>
+<div class="works" id="talks"><h2 data-es="Charlas y pósteres">Talks and posters</h2>
 <ul>
-<li><b>WONAPDE 2027</b><span>Talk. Minisymposium “Mathematical Modelling in Biomedicine”, Concepción, January 2027.</span><em>Soon</em></li>
-<li><b>Modelling of cell-cycle progression and mitotic death under radiotherapy-inspired conditions</b><span>Poster. EMBO Practical Course “Mathematical Modeling and AI in Cancer Evolution”, Valparaíso, January 2027.</span></li>
-<li><b>National Meeting of Mathematical Engineering (ENIM)</b><span>Poster, in Spanish. December 2026.</span></li>
-<li><b>Modelling of radiation-induced cell-cycle arrest</b><span>Talk. XI International Conference Days of Mathematical Modeling in Sciences, Talca, November 2026.</span></li>
+<li><b>WONAPDE 2027</b><span data-es="Charla. Minisimposio “Mathematical Modelling in Biomedicine”, Concepción, enero de 2027.">Talk. Minisymposium “Mathematical Modelling in Biomedicine”, Concepción, January 2027.</span><em data-es="Pronto">Soon</em></li>
+<li><b lang="en">Modelling of cell-cycle progression and mitotic death under radiotherapy-inspired conditions</b><span data-es="Póster, en inglés. Curso práctico EMBO “Mathematical Modeling and AI in Cancer Evolution”, Valparaíso, enero de 2027.">Poster. EMBO Practical Course “Mathematical Modeling and AI in Cancer Evolution”, Valparaíso, January 2027.</span></li>
+<li><b data-es="Encuentro Nacional de Ingeniería Matemática (ENIM)">National Meeting of Mathematical Engineering (ENIM)</b><span data-es="Póster. Diciembre de 2026.">Poster, in Spanish. December 2026.</span></li>
+<li><b lang="en">Modelling of radiation-induced cell-cycle arrest</b><span data-es="Charla. XI International Conference Days of Mathematical Modeling in Sciences, Talca, noviembre de 2026.">Talk. XI International Conference Days of Mathematical Modeling in Sciences, Talca, November 2026.</span></li>
 </ul></div>
-<footer id="contact"><h2>Contact</h2><p><a href="mailto:benleivamunoz@uc.cl">benleivamunoz@uc.cl</a><br><a href="https://www.linkedin.com/in/benjaminleivamunoz/">linkedin.com/in/benjaminleivamunoz</a></p><p>Work partially funded by FONDECYT de Iniciación N.º 11260990, ANID, Chile.</p></footer>
+<footer id="contact"><h2 data-es="Contacto">Contact</h2><p><a href="mailto:benleivamunoz@uc.cl">benleivamunoz@uc.cl</a><br><a href="https://www.linkedin.com/in/benjaminleivamunoz/">linkedin.com/in/benjaminleivamunoz</a></p><p data-es="Trabajo financiado parcialmente por FONDECYT de Iniciación N.º 11260990, ANID, Chile.">Work partially funded by FONDECYT de Iniciación N.º 11260990, ANID, Chile.</p></footer>
 <script>
+// Language: the English text is in the page and the Spanish text is in data-es. ?lang=es opens the page in Spanish.
+const texts=[...document.querySelectorAll('[data-es]')].map(e=>({e,meta:e.tagName==='META',es:e.dataset.es}));
+texts.forEach(t=>t.en=t.meta?t.e.content:t.e.innerHTML);
+const buttons=[...document.querySelectorAll('[data-lang]')];
+function setLang(lang){
+document.documentElement.lang=lang;
+texts.forEach(t=>{if(t.meta)t.e.content=t[lang];else t.e.innerHTML=t[lang]});
+buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+document.querySelectorAll('video').forEach(v=>{
+const name=v.getAttribute('poster').split('/').pop().replace('.jpg',''),dir=lang==='es'?'media/es/':'media/',src=dir+name+'.mp4';
+if(v.getAttribute('src')===src)return;
+const playing=!v.paused;v.poster=dir+name+'.jpg';v.src=src;if(playing)v.play().catch(()=>{})});
+}
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+const asked=new URLSearchParams(location.search).get('lang');
+setLang([asked,saved].find(l=>l==='en'||l==='es')||'en');
+document.querySelector('.lang').hidden=false;
+buttons.forEach(b=>b.addEventListener('click',()=>{
+setLang(b.dataset.lang);try{localStorage.setItem('lang',b.dataset.lang)}catch(e){}
+const u=new URL(location);u.searchParams.delete('lang');history.replaceState(null,'',u)}));
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.5});
 document.querySelectorAll('video').forEach(v=>io.observe(v))}
